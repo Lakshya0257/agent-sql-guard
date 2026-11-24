@@ -1,0 +1,79 @@
+{
+  "name": "agent-sql-guard",
+  "version": "0.1.0",
+  "description": "Give an AI agent read access to your Postgres database, limited by Postgres itself to the rows its user is allowed to see.",
+  "keywords": [
+    "ai",
+    "agent",
+    "llm",
+    "sql",
+    "postgres",
+    "row-level-security",
+    "rls",
+    "multi-tenant",
+    "text-to-sql",
+    "vercel-ai-sdk",
+    "tool"
+  ],
+  "license": "MIT",
+  "author": "Lakshya Bhati",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakshya0257/agent-sql-guard.git"
+  },
+  "homepage": "https://github.com/Lakshya0257/agent-sql-guard#readme",
+  "bugs": "https://github.com/Lakshya0257/agent-sql-guard/issues",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./ai": {
+      "types": "./dist/ai.d.ts",
+      "import": "./dist/ai.js",
+      "require": "./dist/ai.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "ai": ">=5",
+    "pg": ">=8",
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/pg": "^8.15.0",
+    "ai": "^5.0.0",
+    "embedded-postgres": "18.7.0-beta.19",
+    "pg": "^8.16.0",
+    "tsup": "^8.5.0",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.0",
+    "zod": "^4.1.8"
+  }
+}
